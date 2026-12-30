@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="190" viewBox="0 0 1440 190" fill="none">
+  <rect width="1440" height="190" fill="#251a30"/>
+  <path d="M0 190h305L154 0H0z" fill="#b48cde" fill-opacity=".1"/>
+  <path d="M0 190h120L0 48z" fill="#f1eafa" fill-opacity=".04"/>
+  <path d="M1440 190h-258L1316 0h124z" fill="#b48cde" fill-opacity=".1"/>
+  <path d="M1440 190h-112l112-142z" fill="#f1eafa" fill-opacity=".035"/>
+  <path d="M0 20.5h1440" stroke="#b48cde" stroke-opacity=".45"/>
+  <path d="M54 20.5h96m1236 0h-96" stroke="#b48cde" stroke-opacity=".8" stroke-width="2"/>
+  <text x="720" y="83" text-anchor="middle" fill="#f1eafa" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="4">GABRIEL MAZZUCO</text>
+  <text x="720" y="112" text-anchor="middle" fill="#d1c2e0" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.4">SOFTWARE RENDER · COMPUTAÇÃO GRÁFICA</text>
+  <text x="720" y="149" text-anchor="middle" fill="#b48cde" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2">CÓDIGO · CLAREZA · PROPÓSITO</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="104" viewBox="0 0 1000 104" role="img" aria-label="Python 3.12 a 3.13, renderização na CPU e licença MIT">
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="34" y="22" width="278" height="56" rx="18" fill="#251a30" stroke="#b48cde" stroke-opacity=".85" stroke-width="2"/>
+    <text x="173" y="58" text-anchor="middle" fill="#f1eafa" font-size="21" font-weight="700">PYTHON · 3.12–3.13</text>
+    <rect x="361" y="22" width="278" height="56" rx="18" fill="#251a30" stroke="#b48cde" stroke-opacity=".85" stroke-width="2"/>
+    <text x="500" y="58" text-anchor="middle" fill="#f1eafa" font-size="21" font-weight="700">RENDERIZAÇÃO · CPU</text>
+    <rect x="688" y="22" width="278" height="56" rx="18" fill="#251a30" stroke="#b48cde" stroke-opacity=".85" stroke-width="2"/>
+    <text x="827" y="58" text-anchor="middle" fill="#f1eafa" font-size="21" font-weight="700">LICENÇA · MIT</text>
+  </g>
+</svg>
