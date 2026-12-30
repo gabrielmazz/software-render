@@ -1,0 +1,1 @@
+{"name":"Reflexo especular","light":{"position":[-2,2,5],"intensity":[220,220,220]},"camera":{"eye":[0,0,6],"dp":6},"objects":[{"name":"Prisma","rotation":[0,45,0],"slices":4,"scale":1.8,"material":{"color":"#ab3260","ks":[1,0.8,0.9],"shine":22}}]}

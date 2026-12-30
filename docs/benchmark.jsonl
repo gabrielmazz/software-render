@@ -1,0 +1,11 @@
+{"system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39", "python": "3.12.3", "numpy": "2.5.5", "frames": 40}
+{"mode": "wire", "threads": 1, "first_ms": 101.33, "faces": 2696, "triangles": 2594, "median_ms": 13.706, "p95_ms": 14.3597, "fps": 73.58, "peak_mib": 161.9}
+{"mode": "wire", "threads": 4, "first_ms": 97.19, "faces": 2696, "triangles": 2594, "median_ms": 8.8253, "p95_ms": 9.1877, "fps": 113.2, "peak_mib": 162.0}
+{"mode": "flat", "threads": 1, "first_ms": 130.52, "faces": 2696, "triangles": 2594, "median_ms": 22.983, "p95_ms": 24.0524, "fps": 43.22, "peak_mib": 163.2}
+{"mode": "flat", "threads": 4, "first_ms": 120.61, "faces": 2696, "triangles": 2594, "median_ms": 15.008, "p95_ms": 15.3795, "fps": 66.67, "peak_mib": 163.3}
+{"mode": "gouraud", "threads": 1, "first_ms": 134.79, "faces": 2696, "triangles": 2594, "median_ms": 23.2199, "p95_ms": 24.8792, "fps": 42.5, "peak_mib": 163.3}
+{"mode": "gouraud", "threads": 4, "first_ms": 133.29, "faces": 2696, "triangles": 2594, "median_ms": 15.0149, "p95_ms": 15.6857, "fps": 66.52, "peak_mib": 163.4}
+{"mode": "phong", "threads": 1, "first_ms": 130.79, "faces": 2696, "triangles": 2594, "median_ms": 23.7319, "p95_ms": 25.8728, "fps": 42.08, "peak_mib": 163.4}
+{"mode": "phong", "threads": 4, "first_ms": 127.23, "faces": 2696, "triangles": 2594, "median_ms": 15.4132, "p95_ms": 15.7464, "fps": 65.02, "peak_mib": 163.1}
+{"transform": "original", "triangles": 480, "median_ms": 4.5493, "p95_ms": 4.9039, "fps": 216.84, "peak_mib": 107.1}
+{"transform": "batch", "triangles": 480, "median_ms": 0.022, "p95_ms": 0.0267, "fps": 44264.14, "peak_mib": 105.9}
