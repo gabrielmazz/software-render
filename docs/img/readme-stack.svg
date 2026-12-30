@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="160" viewBox="0 0 1000 160" role="img" aria-label="Stack: Python, NumPy, Numba, Pillow, Pydantic, HTML, CSS e JavaScript">
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="500" y="20" text-anchor="middle" fill="#b48cde" font-size="16" font-weight="700" letter-spacing="3">STACK</text>
+    <path d="m500 27 4 4-4 4-4-4z" fill="#b48cde" fill-opacity=".85"/>
+    <g fill="#251a30" stroke="#b48cde" stroke-opacity=".85" stroke-width="1.5">
+      <rect x="30" y="43" width="160" height="40" rx="14"/><rect x="205" y="43" width="160" height="40" rx="14"/><rect x="380" y="43" width="160" height="40" rx="14"/><rect x="555" y="43" width="160" height="40" rx="14"/><rect x="730" y="43" width="240" height="40" rx="14"/>
+      <rect x="263" y="96" width="140" height="40" rx="14"/><rect x="430" y="96" width="140" height="40" rx="14"/><rect x="597" y="96" width="140" height="40" rx="14"/>
+    </g>
+    <g fill="#f1eafa" font-size="22" text-anchor="middle">
+      <text x="110" y="70">Python</text><text x="285" y="70">NumPy</text><text x="460" y="70">Numba</text><text x="635" y="70">Pillow</text><text x="850" y="70">Pydantic</text>
+      <text x="333" y="123">HTML</text><text x="500" y="123">CSS</text><text x="667" y="123">JavaScript</text>
+    </g>
+  </g>
+</svg>
