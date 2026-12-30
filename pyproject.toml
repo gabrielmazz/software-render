@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "software-render"
+version = "1.0.0"
+readme = "README.md"
+description = "Modelador por revolução e renderizador de CPU com editor local"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=2.1,<2.6", "numba>=0.61", "pillow>=11", "pydantic>=2.10,<3"]
+
+[project.scripts]
+render = "renderer.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "playwright"]
+
+[tool.setuptools.package-data]
+renderer = ["web/*", "scenes/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP","B","RUF"]
+allowed-confusables = ["×"]

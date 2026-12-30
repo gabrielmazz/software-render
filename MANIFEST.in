@@ -1,0 +1,4 @@
+include Makefile uv.lock
+recursive-include tools *.py
+recursive-include tests/golden *.png
+recursive-include docs *.md *.jsonl *.png *.xlsx *.pdf

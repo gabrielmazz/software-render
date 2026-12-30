@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vértice · Software Renderer</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/logo.svg" width="35" height="35" alt="" />Vértice
+      </div>
+      <select id="scenes" aria-label="Cenas de demonstração"></select>
+      <div class="spacer"></div>
+      <button
+        id="open"
+        title="Abrir cena JSON ou importar OBJ"
+        data-icon="folder"
+      >
+        Abrir
+      </button>
+      <button id="save" disabled title="Salvar cena JSON" data-icon="save">
+        Salvar
+      </button>
+      <button id="export" class="accent" data-icon="download" disabled>
+        Exportar PNG
+      </button>
+      <input hidden type="file" id="file" accept=".obj,.json" />
+    </header>
+    <main>
+      <aside class="left">
+        <section>
+          <div class="row">
+            <h2 data-icon="layers">Objetos</h2>
+            <button id="add" class="small" data-icon="plus">Novo</button>
+          </div>
+          <div id="objects"></div>
+        </section>
+        <section id="lathe">
+          <div class="row">
+            <h2 data-icon="curve">Perfil 2D</h2>
+            <button id="edit" class="small" data-icon="edit">Editar</button>
+          </div>
+          <svg
+            id="profile"
+            viewBox="0 0 220 196"
+            role="img"
+            aria-label="Geratriz e eixo de revolução"
+          ></svg>
+          <div class="row">
+            <label for="axis">Eixo</label
+            ><select id="axis">
+              <option>x</option>
+              <option>y</option>
+              <option>z</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="slices">Fatias</label
+            ><input id="slices" type="number" min="3" max="512" />
+          </div>
+          <input
+            id="steps"
+            type="range"
+            min="3"
+            max="128"
+            aria-label="Ajustar fatias"
+          />
+        </section>
+        <div class="spacer"></div>
+        <section>
+          <button id="pipeline" disabled class="wide" data-icon="pulse">
+            Inspecionar pipeline
+          </button>
+        </section>
+      </aside>
+      <article>
+        <nav>
+          <div id="modes" class="switch">
+            <button data-mode="wire" data-icon="wire">Wireframe</button>
+            <button data-mode="flat" data-icon="flat">Constante</button>
+            <button data-mode="gouraud" data-icon="smooth">Gouraud</button>
+            <button data-mode="phong" data-icon="shine">Phong</button>
+          </div>
+          <button id="compare" data-icon="split">Comparar</button>
+        </nav>
+        <div id="stage">
+          <div class="overlay">
+            <select id="projection" aria-label="Projeção">
+              <option value="perspective">Perspectiva</option>
+              <option value="parallel">Paralela</option>
+            </select>
+            <select aria-label="Visualização" id="diagnosis">
+              <option value="">Render</option>
+              <option value="normals">Normais</option>
+              <option value="depth">Profundidade</option>
+              <option value="xray">Só arestas</option>
+            </select>
+            <div class="spacer"></div>
+            <button
+              id="reset"
+              data-icon="reset"
+              aria-label="Restaurar câmera"
+              title="Restaurar câmera"
+            ></button>
+          </div>
+          <div
+            id="frames"
+            tabindex="0"
+            aria-label="Cena 3D. Arraste uma peça para movê-la ou o fundo para orbitar. Use mais e menos para zoom."
+          ></div>
+          <div id="empty" hidden>
+            <svg
+              width="72"
+              height="62"
+              viewBox="0 0 72 62"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M14 53 21 27 57 7 47 43Z" fill="#a86aff20" />
+              <path d="M14 53 33 34M42 16l11 10M10 56h52" />
+              <circle cx="36" cy="31" r="4" />
+            </svg>
+            <h1>Comece pelo perfil 2D</h1>
+            <p>Desenhe o contorno da sua peça para gerar o modelo 3D.</p>
+            <button class="accent" id="create" data-icon="plus">
+              Criar objeto
+            </button>
+          </div>
+          <div id="message" role="status">Preparando o renderizador…</div>
+          <div id="hint">
+            <span data-icon="orbit">Arraste a peça ou o fundo</span
+            ><span data-icon="mouse">Role para aproximar</span>
+          </div>
+        </div>
+        <footer>
+          <span class="live">CPU</span><span id="time"></span
+          ><span class="spacer"></span><span id="geometry"></span
+          ><span id="size"></span>
+        </footer>
+      </article>
+      <aside class="right">
+        <div class="switch" id="tabs">
+          <button data-tab="object" data-icon="box">Objeto</button
+          ><button data-tab="camera" data-icon="camera">Câmera</button
+          ><button data-tab="light" data-icon="sun">Luz</button>
+        </div>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <dialog id="sketch">
+      <div class="row">
+        <h2>Desenhar perfil</h2>
+        <button data-close>Cancelar</button>
+      </div>
+      <p>
+        Marque os pontos da base até a boca. Arraste para ajustar. Leve as
+        extremidades ao eixo para fechar a peça.
+      </p>
+      <svg
+        id="pad"
+        viewBox="0 0 320 320"
+        tabindex="0"
+        aria-label="Clique para criar pontos ou use as coordenadas abaixo"
+      ></svg>
+      <div class="row">
+        <label
+          >Raio <input id="radius" type="number" min="0" value="0" step=".1"
+        /></label>
+        <label
+          >Altura <input id="level" type="number" value="-1" step=".1" /></label
+        ><button id="point">Inserir</button>
+      </div>
+      <p id="notice" role="alert"></p>
+      <div class="row">
+        <button id="undo">Desfazer</button><button id="clear">Limpar</button>
+        <div class="spacer"></div>
+        <button id="apply" class="accent">Aplicar</button>
+      </div>
+    </dialog>
+    <dialog id="monitor">
+      <div class="row">
+        <h2>Pipeline do quadro</h2>
+        <button data-close>Fechar</button>
+      </div>
+      <p>
+        Tempo de CPU do motor por modo, sem a codificação PNG ou o navegador.
+      </p>
+      <select aria-label="Modo inspecionado" id="metricMode"></select>
+      <div id="timings"></div>
+      <div id="trace"></div>
+      <details>
+        <summary>Matrizes de transformação</summary>
+        <pre id="matrices"></pre>
+      </details>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

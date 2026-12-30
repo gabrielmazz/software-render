@@ -1,0 +1,1 @@
+{"name":"Textura em perspectiva","objects":[{"name":"Painel OBJ","obj":"v -2 -1.5 0\nv 2 -1.5 0\nv 2 1.5 0\nv -2 1.5 0\nvt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\nf 1/1 2/2 3/3 4/4","rotation":[-32,51,12],"scale":1.25,"material":{"texture":"checker","color":"#64c9ff"}}]}

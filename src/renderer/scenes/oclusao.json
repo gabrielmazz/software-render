@@ -1,0 +1,1 @@
+{"name":"Oclusão e Z-buffer","mode":"depth","objects":[{"name":"Esquerda","position":[-0.56,0,0.2],"rotation":[10,15,-30],"scale":1.5,"material":{"color":"#ff7640"}},{"name":"Direita","position":[0.7,0,0],"rotation":[-25,0,30],"scale":1.4,"material":{"color":"#41e2ba"}}]}
